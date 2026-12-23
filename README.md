@@ -1,3 +1,4 @@
+⚠️ DISCLAIMER: this port was made using AI... it seems to work fine though
 # Mainline Linux 7.3.7 for Motorola Moto G 5G (2023) (`pnangn`)
 
 Non-destructive `fastboot boot` mainline Linux 7.3.7 kernel images for the **Motorola Moto G 5G (2023)** (XT2313, codename `pnangn`, Qualcomm Snapdragon 480+ / SM4350-AC `"holi"`), with **microSD card rootfs auto-detection** and a **built-in initramfs** containing all compact signed Qualcomm/Motorola firmware blobs (extracted from `PNANGN_G_U1TPNS34.26-78-17`). Large `modem.*`/`adsp.*`/`cdsp.*`/`mannar/qdsp6m.qdb` blobs are symlinked read-only from the phone's untouched internal `modem_a`/`modem_b` partition at boot.
