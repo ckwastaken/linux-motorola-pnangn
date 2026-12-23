@@ -1,0 +1,55 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Motorola Moto G 5G (2023) (XT2313, "pnangn") — CSOT FT8057 panel variant
+ */
+
+/dts-v1/;
+
+#include "sm4350-motorola-pnangn-common.dtsi"
+
+/ {
+	model = "Motorola Moto G 5G (2023) (CSOT FT8057)";
+	compatible = "motorola,pnangn", "qcom,sm4350";
+};
+
+&mdss_dsi0 {
+	panel: panel@0 {
+		compatible = "csot,ft8057-hdplus-653";
+		reg = <0>;
+
+		vddio-supply = <&pm6125_l13>;
+		vsp-supply = <&lcd_bias_vsp>;
+		vsn-supply = <&lcd_bias_vsn>;
+		reset-gpios = <&pmr735a_gpios 2 GPIO_ACTIVE_LOW>;
+
+		pinctrl-0 = <&panel_reset_n>;
+		pinctrl-names = "default";
+
+		port {
+			panel_in: endpoint {
+				remote-endpoint = <&mdss_dsi0_out>;
+			};
+		};
+	};
+};
+
+&mdss_dsi0_out {
+	data-lanes = <0 1 2 3>;
+	remote-endpoint = <&panel_in>;
+};
+
+&spi0 {
+	touchscreen@0 {
+		compatible = "focaltech,ft8057-spi";
+		reg = <0>;
+		spi-max-frequency = <9600000>;
+		interrupts-extended = <&tlmm 22 IRQ_TYPE_EDGE_FALLING>;
+		reset-gpios = <&tlmm 21 GPIO_ACTIVE_LOW>;
+		pinctrl-0 = <&ts_reset_default>;
+		pinctrl-names = "default";
+		panel = <&panel>;
+		firmware-name = "focaltech/focaltech-csot-ft8057-07-0000-pnangn.bin";
+		touchscreen-size-x = <720>;
+		touchscreen-size-y = <1600>;
+	};
+};
